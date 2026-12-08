@@ -1,0 +1,27 @@
+packages/
+artifacts/
+.vs/
+.research/
+*.user
+*.VC.db
+Store/StoreIdentity.json
+Packaging/Package.StoreAssociation.xml
+*.pfx
+Packaging/obj/
+Packaging/bin/
+
+# Visual Studio / MSBuild output
+[Bb]in/
+[Oo]bj/
+x64/
+ARM64/
+[Dd]ebug/
+[Rr]elease/
+Generated Files/
+AppPackages/
+BundleArtifacts/
+*.ipch
+*.pdb
+*.aps
+UpgradeLog*.htm
+_UpgradeReport_Files/

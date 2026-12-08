@@ -1,0 +1,4 @@
+LIBRARY "LoopbackAppService"
+EXPORTS
+    DllGetActivationFactory PRIVATE
+    DllCanUnloadNow PRIVATE

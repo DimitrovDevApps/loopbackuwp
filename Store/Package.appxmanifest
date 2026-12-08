@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap10 rescap">
+  <!-- The release script replaces development identity values from Partner Center. -->
+  <Identity Name="LoopbackManager.Development" Publisher="CN=LoopbackManager.Development" Version="1.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>AppContainer Loopback Tool</DisplayName>
+    <PublisherDisplayName>AppContainer Loopback Tool Development</PublisherDisplayName>
+    <Description>Manage inbound and outbound localhost exemptions for AppContainer applications.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" /></Dependencies>
+  <Resources>
+    <Resource Language="en-US" /><Resource Language="it-IT" /><Resource Language="zh-CN" />
+    <Resource Language="hi-IN" /><Resource Language="pt-BR" /><Resource Language="el-GR" />
+    <Resource Language="bg-BG" /><Resource Language="ko-KR" /><Resource Language="nl-NL" />
+    <Resource Language="ar-SA" /><Resource Language="tr-TR" /><Resource Language="es-ES" />
+    <Resource Language="ru-RU" /><Resource Language="de-DE" /><Resource Language="fr-FR" />
+    <Resource Language="ja-JP" /><Resource Language="pt-PT" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="App\LoopbackManager.exe" EntryPoint="Windows.FullTrustApplication"
+                 uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
+      <uap:VisualElements DisplayName="AppContainer Loopback Tool" Description="Manage inbound and outbound localhost exemptions."
+          BackgroundColor="#14181F" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square310x310Logo="Assets\Square310x310Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.appService" EntryPoint="LoopbackManager.AppService.Provider"><uap:AppService Name="LoopbackManager.Exemptions" /></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="loopback-manager"><uap:DisplayName>AppContainer Loopback Tool</uap:DisplayName></uap:Protocol></uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Extensions><Extension Category="windows.activatableClass.inProcessServer"><InProcessServer><Path>AppService\LoopbackAppService.dll</Path><ActivatableClass ActivatableClassId="LoopbackManager.AppService.Provider" ThreadingModel="both" /></InProcessServer></Extension></Extensions>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="allowElevation" />
+  </Capabilities>
+</Package>

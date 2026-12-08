@@ -1,0 +1,7 @@
+{
+  "Name": "REPLACE_WITH_PARTNER_CENTER_IDENTITY_NAME",
+  "Publisher": "CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER",
+  "PublisherDisplayName": "REPLACE_WITH_PUBLISHER_DISPLAY_NAME",
+  "DisplayName": "AppContainer Loopback Tool",
+  "Version": "1.0.0.0"
+}
